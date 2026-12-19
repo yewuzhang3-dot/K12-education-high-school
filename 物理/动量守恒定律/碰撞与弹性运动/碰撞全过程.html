@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>碰撞全过程 · 物理实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:#163245;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;--a:#056c83;--b:#bc502b;--line:#dbe3e7}main{max-width:1240px;margin:auto;padding:24px 26px 32px}header,.row,.controls,nav,.between{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,.between{justify-content:space-between}h1{font-size:27px;letter-spacing:.05em;margin:0 0 4px}h2{font-size:16px;margin:0}small,.sub{color:#526877;font-size:13px}header{margin:0 0 20px}button,select{color:inherit;border:1px solid #ced9df;background:white;border-radius:8px;cursor:pointer;font:inherit;padding:7px 12px;transition:background .15s}button:hover,select:hover{background:#eff6fa}button.active,button.primary{background:#14384a;border-color:#14384a;color:white}.primary{min-width:94px}nav{gap:5px}nav button{font-size:14px}article,aside,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:19px 21px;min-width:0}section{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px}.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:16px}.stage{margin:12px -9px 10px;background:#f7fafb;border-radius:10px;overflow:hidden}svg{display:block;width:100%}#scene{min-height:180px}#time,output,.numbers,.mono{font-variant-numeric:tabular-nums}#time{font-size:14px;color:#3e5b69}#phase{font-size:18px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.steps button{font-size:14px;padding:7px 1px}.steps .active{color:#065e70;background:#e3f3f5;border-color:#a5c9cf}input{margin:0;accent-color:var(--a);width:100%;cursor:pointer}#seek{margin:15px 0 8px}.controls{gap:8px}.controls select{margin-left:auto}.controls button{font-size:14px}.controls label{font-size:13px}.param{margin:12px 0}.param input{display:block;margin-top:6px}.param output{font-size:14px;font-weight:600}.blue{color:var(--a)}.orange{color:var(--b)}.note{font-size:14px;padding:10px 12px;background:#f2f6f8;margin-top:14px;border-radius:7px}.strip{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:11px 0 0}.strip span{font-size:13px;color:#526877}.strip b{font-size:17px;display:block}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:13px}.numbers strong{font-size:19px;display:block}.stack{display:flex;height:15px;overflow:hidden;border-radius:4px;background:#eee;margin:12px 0}.stack div{transition:none}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}#plot{cursor:crosshair;touch-action:none}#message{font-size:14px;color:#335161;margin-top:12px;min-height:42px}details{margin:16px 0;font-size:14px}summary{cursor:pointer;font-weight:600}p{margin:10px 0}button:focus-visible{outline:3px solid #ffa154}.error{color:#963824}#type{font-size:12px;color:#326170}#tabs button{font-size:13px;padding:4px 10px}.equation{font:17px Georgia,serif;letter-spacing:.02em}#labTitle{display:flex;align-items:center;gap:13px}#icon{width:43px;background:#14384a;border-radius:13px;padding:7px}#paramwrap{margin-top:15px}
+@media(max-width:910px){section{grid-template-columns:1fr}#paramwrap{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}.grid{grid-template-columns:1fr}.param{margin:6px 0}main{padding:14px}article,aside,.panel{padding:15px}.controls select{margin:0}}
+@media(max-width:530px){main{padding:10px}h1{font-size:21px}.steps button,nav button,.controls button,.controls select{padding:6px 7px;font-size:12px}nav{gap:4px}#phase{font-size:15px}#time,.param output,.param label{font-size:12px}#scene{min-height:120px}.stage{margin:10px -10px}.strip{gap:6px}.strip b,.numbers strong{font-size:15px}.strip span,.numbers{font-size:12px}.controls{gap:5px}.param label{display:block}.param .between{gap:3px}header{margin:8px 0 12px}}
+</style>
+<main>
+<header><div id="labTitle"><svg id="icon" viewBox="0 0 36 36"><circle cx="9" cy="18" r="7" fill="#78d9e6"/><circle cx="27" cy="18" r="7" fill="#ffac77"/><path d="M18 3V9M18 27V33" stroke="white" stroke-width="2"/></svg><div><h1>碰撞全过程</h1><div class="sub">高中物理　/　动量与能量</div></div></div><nav id="presets"></nav></header>
+<section><article>
+<div class="between"><h2 id="phase"></h2><span id="time"></span></div>
+<div class="stage"><svg id="scene" role="img" aria-label="光滑水平轨道上两辆带缓冲器的小车，箭头表示速度"></svg></div>
+<div class="steps" id="steps"></div>
+<input id="seek" type="range" min="0" max="10000" value="0" aria-label="碰撞时间轴">
+<div class="controls"><button id="play" class="primary">▶ 播放</button><button id="reset">回到起点</button><button id="back" aria-label="后退五毫秒">−5 ms</button><button id="next" aria-label="前进五毫秒">+5 ms</button><select id="speed" aria-label="播放速度"><option value=".05">0.05 倍速</option><option selected value=".1">0.1 倍速</option><option value=".25">0.25 倍速</option><option value=".5">0.5 倍速</option><option value="1">原速</option></select></div>
+<div class="strip" id="values"></div><div id="message" aria-live="polite"></div>
+</article>
+<aside><div class="between"><h2>实验条件</h2><span id="type"></span></div><div id="paramwrap"></div><div class="note" id="guide"></div></aside></section>
+<div class="grid">
+<div class="panel"><div class="between"><h2>过程图像</h2><div id="tabs" class="row"><button class="active">速度</button><button>接触力</button><button>能量</button></div></div><svg id="plot" viewBox="0 0 540 202" aria-label="可拖动的物理量时间曲线"></svg><small id="legend"></small></div>
+<div class="panel"><div class="between"><h2>能量分配</h2><small id="total"></small></div><div id="stack" class="stack"><div style="background:#177c8d"></div><div style="background:#e69b37"></div><div style="background:#8998a8"></div></div><div class="numbers" id="energy"></div><div class="note" id="balance"></div><div class="strip" id="impulse"></div></div></div>
+<details class="panel"><summary>模型、公式与操作说明</summary>
+<p>向右为正。A 在左，B 在右。更改参数后自动回到碰前。按空格播放或暂停，可拖动时间轴或下方图像。动画从接触前 0.24 s 开始，时间零点为刚接触。图中车身为示意，车轮质量及转动能忽略，箭头方向表示速度正负。</p>
+<p>设 M = m₁ + m₂，μ = m₁m₂/M，V = (m₁u₁ + m₂u₂)/M，g = u₁ − u₂ &gt; 0。令 w 为当前相对速度 v₁ − v₂，则 v₁ = V + m₂w/M，v₂ = V − m₁w/M。恢复系数 e 决定最终 w = −eg。</p>
+<p>接触力采用分段线性模型。压缩阶段的劲度系数为 k，ω = √(k/μ)，最大压缩量 X = g/ω，达到最大压缩所需时间为 π/(2ω)。压缩时 x = X sin(ωt)，F = kx。损耗部分用永久形变模拟，加载时可恢复弹性势能为 e²kx²/2，其余形变功计入耗散。</p>
+<p>若 e &gt; 0，卸载时的劲度系数为 k/e²，永久形变为 (1 − e²)X。以共速为新的计时起点，x = (1 − e²)X + e²X cos(ωt/e)，恢复时间为压缩时间的 e 倍。若 e = 0，压缩结束后两车粘合，此时无恢复阶段。e = 1 时为理想轻弹簧。恢复系数只能确定碰前和碰后的关系，真实接触力曲线还取决于材料。</p>
+<p>图中接触力取大小。冲量显示作用在各车上的有向冲量。能量条中的耗散包括内能等，不计外力做功。若左车初速度不大于右车，两车不会接触。预设“读图题”匹配讲义的碰前、碰后数据，接触过程由上述模型给出。</p></details>
+</main>
+<script>
+const $=id=>document.getElementById(id),A='#056c83',B='#bc502b',G='#62798a',C='#cf861f',round=(x,d=2)=>Math.abs(x)<.5*10**-d?(0).toFixed(d):x.toFixed(d),fmt=(x,d=2)=>round(x,d).replace('-','−')
+const presets=[['轻撞重',1,3,4,0,1,75],['等质量',2,2,3,0,1,100],['迎面相碰',1,2,4,-2,1,90],['读图题',1,6,5,1,.75,120],['粘合',1,3,4,0,0,75]]
+const config=[['A 质量','kg',.5,8,.5],['B 质量','kg',.5,8,.5],['A 初速度','m/s',-5,6,.5],['B 初速度','m/s',-5,6,.5],['恢复系数 e','',0,1,.05],['劲度系数 k','N/m',50,300,5]]
+let preset=0,playing=false,tab=0,now=0,anim,prev,model,marks,drag=false
+$('presets').innerHTML=presets.map(p=>'<button>'+p[0]+'</button>').join('')
+$('paramwrap').innerHTML=config.map(([title,u,l,h,s],i)=>'<div class="param"><div class="between"><label for="r'+i+'" class="'+(i<4?i%2?'orange':'blue':'')+'">'+title+'</label><output id="o'+i+'"></output></div><input id="r'+i+'" type="range" min="'+l+'" max="'+h+'" step="'+s+'"></div>').join('')
+function select(i){preset=i;presets[i].slice(1).forEach((x,j)=>$('r'+j).value=x);prepare()}
+function stop(){playing=false;cancelAnimationFrame(anim);$('play').textContent='▶ 播放'}
+function prepare(){
+stop();[...$('presets').children].forEach((b,i)=>b.classList.toggle('active',i===preset))
+let [a,b,u,v,e,k]=config.map((p,i)=>{let z=+$('r'+i).value;$('o'+i).textContent=fmt(z,i===4?2:i===5?0:1)+' '+p[1];return z})
+let M=a+b,m=a*b/M,V=(a*u+b*v)/M,g=u-v,ok=g>0,W=Math.sqrt(k/m),X=Math.max(0,g)/W,P=Math.PI/(2*W),end=P*(1+e),K=(a*u*u+b*v*v)/2,F=k*X,L=Math.max(.38,1.28*X),start=-.24,last=ok?end+.3:.55
+model={a,b,u,v,e,k,M,m,V,g,ok,W,X,P,end,K,F,L,start,last}
+marks=ok?(e?[0,P,end,last]:[0,P,last]):[start,last]
+let names=ok?(e?['刚接触','最大压缩','刚分离','碰后']:['刚接触','压缩结束 · 粘合','碰后']):['起点','终点']
+$('steps').style.gridTemplateColumns='repeat('+names.length+',1fr)'
+$('steps').innerHTML=names.map((s,i)=>'<button data-i="'+i+'">'+s+'</button>').join('')
+$('type').textContent=!ok?'不发生碰撞':e===1?'弹性碰撞':e===0?'完全非弹性':'非弹性碰撞'
+$('guide').innerHTML=ok?'共速 <b>'+fmt(V)+' m/s</b>　接触阶段历时 '+fmt(end*1000,1)+' ms<br>预计碰后　<span class="blue">A '+fmt(V-b*e*g/M)+'</span>　<span class="orange">B '+fmt(V+a*e*g/M)+'</span> m/s':'两车没有靠近。将 A 初速度调到大于 B 初速度，或选择上方预设。'
+now=start;layout();render()
+}
+function state(t){
+let {a,b,u,v,e,k,M,m,V,g,ok,W,X,P,end,K,F,L,start}=model
+let x=0,d=g*t,w=g,f=0,q=0,elastic=0,i=0
+if(ok&&t>=0){
+if(t<P){i=1;x=d=X*Math.sin(W*t);w=g*Math.cos(W*t);f=k*x;elastic=e*e*k*x*x/2;q=(1-e*e)*k*x*x/2}
+else{q=(1-e*e)*m*g*g/2
+if(t<end&&e>0){let z=W*(t-P)/e;i=2;w=-e*g*Math.sin(z);x=d=X*(1-e*e+e*e*Math.cos(z));f=F*Math.cos(z);elastic=e*e*m*g*g*Math.cos(z)**2/2}
+else{i=3;x=X*(1-e*e);w=-e*g;d=x+w*(t-end)}}}
+let va=V+b*w/M,vb=V-a*w/M,xa=V*t+b*d/M-L,xb=V*t-a*d/M
+if(!ok){xa=u*(t-start)-L-.55;xb=v*(t-start)}
+return {va,vb,w,xa,xb,x,i,f,elastic,q,kin:(a*va**2+b*vb**2)/2,J:m*(g-w)}
+}
+function layout(){
+let {start,last}=model,lo=Infinity,hi=-Infinity,mx=1
+for(let j=0;j<=150;j++){let z=state(start+j*(last-start)/150);lo=Math.min(lo,z.xa);hi=Math.max(hi,z.xb);mx=Math.max(mx,Math.abs(z.va),Math.abs(z.vb))}
+let compact=$('scene').clientWidth<520,width=compact?630:960,H=compact?232:247
+Object.assign(model,{width,H,scale:(width-288)/(hi-lo),lo,mx})
+$('scene').setAttribute('viewBox','0 0 '+width+' '+H)
+}
+const line=(x,y,r,s,c,w=1,extra='')=>'<line x1="'+x+'" y1="'+y+'" x2="'+r+'" y2="'+s+'" stroke="'+c+'" stroke-width="'+w+'" '+extra+'/>'
+const txt=(x,y,t,c=G,size=16,pos='middle')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+size+'" text-anchor="'+pos+'">'+t+'</text>'
+function draw(z){
+let {width:W,scale:S,lo,mx,a,b,L,H}=model,p=144+S*(z.xa-lo),q=144+S*(z.xb-lo),end=p+S*(L-z.x),rail=H-48
+let out='<defs><pattern id="mesh" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#e3ebef"/></pattern></defs><rect width="100%" height="100%" fill="url(#mesh)"/>'
+out+=line(0,rail,W,rail,'#45616c',3)+line(0,rail+13,W,rail+13,'#a1b3bc',1)
+for(let x=0;x<W;x+=12)out+=line(x,rail+4,x,rail+(x%60?8:13),'#a1b3bc')
+out+=txt(W-16,H-10,'向右为正  →',G,15,'end')
+let y=rail-45
+out+=line(p,y,end,y,'#d6dfe4',12)
+let path='M'+p+' '+y
+for(let j=0;j<16;j++)path+=' L'+(p+(end-p)*(j+.5)/16)+' '+(y+(j%2?11:-11))
+out+='<path d="'+path+' L'+end+' '+y+'" fill="none" stroke="#536d7b" stroke-width="2.4" stroke-linejoin="round"/>'+line(end,y-17,end,y+17,'#345565',5)
+function cart(x,name,color,mass,vel){
+let cy=rail-48,dx=vel/mx*76
+let s='<rect x="'+(x-53)+'" y="'+(rail-76)+'" width="106" height="59" rx="10" fill="'+color+'"/>'+line(x-42,rail-69,x+42,rail-69,'#ffffff55',2)
+s+=txt(x,cy+6,name+'  '+mass+' kg','white',18)
+for(let j of [-30,30])s+='<circle cx="'+(x+j)+'" cy="'+(rail-13)+'" r="12" fill="#284354"/><circle cx="'+(x+j)+'" cy="'+(rail-13)+'" r="5" fill="#d5e0e5"/>'
+let ty=name==='A'?51:85
+s+=txt(x,ty-13,fmt(vel)+' m/s',color,18)
+s+=line(x,ty+5,x,rail-80,color,1,'stroke-dasharray="3 3" opacity=".45"')
+if(Math.abs(dx)>.01){let e=x+dx,bw=Math.min(Math.abs(dx),10)*Math.sign(dx);s+=line(x,ty,e,ty,color,3)+'<path d="M'+e+' '+ty+'l'+(-bw)+' -6v12Z" fill="'+color+'"/>'}
+else s+='<circle cx="'+x+'" cy="'+ty+'" r="4" fill="'+color+'"/>'
+return s}
+$('scene').innerHTML=out+cart(p-53,'A',A,a,z.va)+cart(q+53,'B',B,b,z.vb)
+}
+function plot(z){
+let {start,last,P,end,F,K,ok,mx}=model,px=t=>49+470*(t-start)/(last-start),low=tab?0:-Math.ceil(mx),high=tab===0?Math.ceil(mx):tab===1?Math.max(1,Math.ceil(F)):Math.max(1,K),py=v=>164-139*(v-low)/(high-low)
+let fields=[['va','vb'],['f'],['kin','elastic','q']][tab],cols=tab===2?[A,C,G]:[A,B]
+let out=ok?'<rect x="'+px(0)+'" y="25" width="'+(px(end)-px(0))+'" height="139" fill="#edf5f6"/>':''
+for(let i=0;i<5;i++){let v=low+i*(high-low)/4;out+=line(49,py(v),519,py(v),v===0?'#889ca5':'#d8e2e6')+txt(41,py(v)+5,+v.toFixed(2),G,12,'end')}
+let ticks=ok?[start,0,P,...(end-P>.085?[end]:[]),last]:[start,0,last]
+for(let t of ticks)out+=line(px(t),25,px(t),164,'#d0dce1',1,'stroke-dasharray="4 4"')+txt(px(t),182,Math.round(t*1000),G,12)
+out+=txt(47,15,['v / (m/s)','F / N','E / J'][tab],G,13,'start')+txt(519,199,'t / ms',G,13,'end')
+let ts=Array.from({length:241},(_,i)=>start+i*(last-start)/240)
+if(ok)ts.push(0,P-1e-8,P,end)
+let data=ts.sort((a,b)=>a-b).map(t=>[px(t),state(t)])
+fields.forEach((k,i)=>{out+='<polyline fill="none" stroke="'+cols[i]+'" stroke-width="2.6" points="'+data.map(([x,s])=>x.toFixed(1)+','+py(s[k]).toFixed(2)).join(' ')+'"/>'})
+out+=line(px(now),19,px(now),164,'#193649',1.5)
+fields.forEach((k,i)=>out+='<circle r="4.8" cx="'+px(now)+'" cy="'+py(z[k])+'" stroke="white" stroke-width="1.6" fill="'+cols[i]+'"/>')
+$('plot').innerHTML=out
+$('legend').innerHTML=[['A 车','B 车'],['相互作用力的大小'],['总动能','弹性势能','耗散']][tab].map((s,i)=>'<i class="key" style="background:'+cols[i]+'"></i>'+s).join('　')+'　可拖动图像'
+}
+function strip(data){return data.map(([n,v])=>'<span>'+n+'<b>'+v+'</b></span>').join('')}
+function render(){
+let {start,last,a,b,u,v,V,M,P,end,e,K,ok}=model,z=state(now),peak=ok&&Math.abs(now-P)<1e-7
+$('phase').textContent=!ok?'无接触':peak?'最大压缩 · 两车共速':['碰前 · 相互靠近','接触 · 压缩','接触 · 恢复',e?'碰后 · 分离':'碰后 · 粘合'][z.i]
+$('time').textContent='t = '+fmt(now*1000,1)+' ms'
+$('seek').value=10000*(now-start)/(last-start)
+;[...$('steps').children].forEach((el,i)=>el.classList.toggle('active',Math.abs(now-marks[i])<1e-7))
+$('values').innerHTML=strip([['相对速度 A − B',fmt(z.w)+' m/s'],['压缩量',fmt(z.x*100,1)+' cm'],['接触力',fmt(z.f,1)+' N'],['系统动量',fmt(a*u+b*v)+' kg·m/s']])
+$('message').textContent=!ok?'A 的初速度不大于 B，两车保持间距或逐渐远离。':peak?(e?'两车相对速度为零，系统动能最小。缓冲器仍在施力，下一刻两车开始恢复形变。':'两车刚好共速，相对运动的动能已全部耗散。两车保持这个速度。'):['尚未接触。先预测两车共速时的速度，再点击“最大压缩”进行核对。','A 受到向左的力，B 受到向右的力。两车的速度差在减小，系统动能逐渐减小。', '恢复过程中，A 的速度继续减小，B 的速度继续增大。两车所受冲量始终等大反向。',e?'接触力已经消失。比较分离速率与接近速率，两者的比值等于恢复系数。':'两车以相同速度运动。只有相对运动的动能耗散，质心动能不变。'][z.i]
+let vals=[z.kin,z.elastic,z.q]
+$('total').textContent='初始动能 '+fmt(K)+' J'
+$('energy').innerHTML=vals.map((n,i)=>{let el=$('stack').children[i];el.style.width=(K?100*n/K:0)+'%';return '<div><i class="key" style="background:'+el.style.background+'"></i>'+['总动能','弹性势能','耗散'][i]+'<strong>'+fmt(n)+' J</strong></div>'}).join('')
+$('balance').innerHTML='质心速度 <b>'+fmt(V)+' m/s</b>　质心动能 <b>'+fmt(M*V*V/2)+' J</b><br>动能 + 弹性势能 + 耗散 = '+fmt(z.kin+z.elastic+z.q)+' J'
+$('impulse').innerHTML=strip([['A 所受冲量',fmt(-z.J)+' N·s'],['B 所受冲量',fmt(z.J)+' N·s']])
+draw(z);plot(z)
+}
+function go(t){stop();now=Math.max(model.start,Math.min(model.last,t));render()}
+function frame(t){now=Math.min(model.last,now+(t-prev)*.001*+$('speed').value);prev=t;render();if(now>=model.last)stop();else anim=requestAnimationFrame(frame)}
+$('play').onclick=()=>{if(playing)return stop();if(now>=model.last)now=model.start;playing=true;$('play').textContent='Ⅱ 暂停';prev=performance.now();anim=requestAnimationFrame(frame)}
+$('seek').oninput=()=>go(model.start+$('seek').value/10000*(model.last-model.start))
+$('back').onclick=()=>go(now-.005);$('next').onclick=()=>go(now+.005);$('reset').onclick=()=>go(model.start)
+$('steps').onclick=ev=>{if(ev.target.matches('button'))go(marks[ev.target.dataset.i])}
+;[...$('tabs').children].forEach((el,i)=>el.onclick=()=>{tab=i;[...$('tabs').children].forEach((b,j)=>b.classList.toggle('active',i===j));render()})
+;[...$('presets').children].forEach((el,i)=>el.onclick=()=>select(i))
+config.forEach((p,i)=>$('r'+i).oninput=()=>{preset=-1;prepare()})
+function track(e){let r=$('plot').getBoundingClientRect();go(model.start+((e.clientX-r.left)/r.width*540-49)/470*(model.last-model.start))}
+$('plot').onpointerdown=e=>{drag=true;$('plot').setPointerCapture(e.pointerId);track(e)}
+$('plot').onpointermove=e=>{if(drag)track(e)}
+$('plot').onlostpointercapture=()=>drag=false
+onresize=()=>{layout();render()}
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!/INPUT|SELECT|BUTTON/.test(e.target.tagName)){e.preventDefault();$('play').click()}})
+select(0)
+</script></html>

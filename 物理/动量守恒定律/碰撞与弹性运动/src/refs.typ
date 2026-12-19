@@ -1,7 +1,7 @@
 #set text(size:10pt)
 #table(columns:(65pt,58pt,1fr,55pt),inset:6pt,align:(center,center,left,center),[卷别],[题号],[所参考的设问或情境],[本讲义],
 [#link("https://www.gaokao.com/e/20250618/6852c5d947439_3.shtml")[#underline[2025河南]]],[7],[从两幅速度图比较三辆车的质量],[3],
-[#link("https://www.gaokao.com/e/20250618/6852c9dc14800_4.shtml")[#underline[2025云南]]],[10],[弹簧、斜面与摩擦共同作用时的速度极值],[第6页],
+[#link("https://www.gaokao.com/e/20250618/6852c9dc14800_4.shtml")[#underline[2025云南]]],[10],[弹簧、斜面与摩擦共同作用时的速度极值],[第19页],
 [#link("https://gaokao.eol.cn/shiti/wl/202407/t20240705_2621915.shtml")[#underline[2024河北]]],[3],[从篮球反弹的速度图判断位置],[6],
 [#link("https://gaokao.eol.cn/shiti/wl/202502/t20250212_2654398.shtml")[#underline[2024广东]]],[7],[从自由落体到压缩弹簧的运动图像],[11],
 [#link("https://gaokao.eol.cn/shiti/wl/202406/t20240612_2616040.shtml")[#underline[2024江苏]]],[8],[可动滑板上弹簧原长与动量极值],[14],
@@ -11,9 +11,9 @@
 [#link("https://www.gaokao.com/e/20230425/6447b2a6ea75a_5.shtml")[#underline[2022重庆]]],[12],[用位置与时间的数据探究动量变化],[2、7],
 [#link("https://www.gaokao.com/e/20220613/62a6af72dfec4.shtml")[#underline[2022湖南]]],[4],[弹性正碰中质量对动量和能量传递的影响],[5],
 [#link("https://www.gaokao.com/e/20220626/62b837a1effda_4.shtml")[#underline[2022广东]]],[11],[由反弹实验研究机械能损失],[6],
-[#link("https://www.gaokao.com/e/20220616/62aae426d5306_4.shtml")[#underline[2022山东]]],[11],[撞墙后法向速度改变，平行分量不变],[第3页],
-[#link("https://www.gaokao.com/e/20220627/62b98d400ee67_2.shtml")[#underline[2022河北]]],[11],[用竖直弹簧检验机械能守恒],[第6页],
+[#link("https://www.gaokao.com/e/20220616/62aae426d5306_4.shtml")[#underline[2022山东]]],[11],[撞墙后法向速度改变，平行分量不变],[第11页],
+[#link("https://www.gaokao.com/e/20220627/62b98d400ee67_2.shtml")[#underline[2022河北]]],[11],[用竖直弹簧检验机械能守恒],[第9页],
 [#link("https://www.gaokao.com/e/20220616/62aae6c2e9d51_4.shtml")[#underline[2022浙江]]],[11],[两弹簧间往复运动与势能周期],[12],
 [#link("https://www.gaokao.com/e/20230511/645ccba78fd6d_2.shtml")[#underline[2022湖北]]],[5],[静摩擦的限值与弹簧振子的最大位移],[13],
-[#link("https://www.gaokao.com/e/20230511/645ccfb672511_3.shtml")[#underline[2022江苏]]],[10],[斜面弹簧与物块的运动分段],[第6页],
+[#link("https://www.gaokao.com/e/20230511/645ccfb672511_3.shtml")[#underline[2022江苏]]],[10],[斜面弹簧与物块的运动分段],[第19页],
 )

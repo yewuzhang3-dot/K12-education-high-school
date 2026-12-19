@@ -4,7 +4,7 @@
 
 ```sh
 typst compile main.typ ../教师版.pdf
-typst compile --pages 1-12 main.typ ../学生版.pdf
+typst compile --pages 1-16 main.typ ../学生版.pdf
 typst compile guide.typ ../碰撞全过程图解.pdf
 ```
 

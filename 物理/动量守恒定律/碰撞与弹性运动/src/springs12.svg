@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="129" viewBox="0 0 560 129">
+<g fill="none" stroke="#161616" stroke-width="2" stroke-linejoin="round">
+<path d="M18 46H542" stroke="#888" stroke-width="1.5"/>
+<path d="M18 16V76 M18 20l-11 9 M18 29l-11 9 M18 38l-11 9 M18 47l-11 9 M18 56l-11 9 M18 65l-11 9 M18 74l-11 9 M18 46H38 L42 34 L48 58 L54 34 L60 58 L66 34 L72 58 L78 34 L84 58 L90 34 L96 58 L102 34 L108 58 L114 34 L120 58 L126 34 L132 58 L136 46 H152 M152 32V60"/><g transform="translate(560 0) scale(-1 1)"><path d="M18 16V76 M18 20l-11 9 M18 29l-11 9 M18 38l-11 9 M18 47l-11 9 M18 56l-11 9 M18 65l-11 9 M18 74l-11 9 M18 46H38 L42 34 L48 58 L54 34 L60 58 L66 34 L72 58 L78 34 L84 58 L90 34 L96 58 L102 34 L108 58 L114 34 L120 58 L126 34 L132 58 L136 46 H152 M152 32V60"/></g>
+<circle cx="280" cy="46" r="12" fill="#eee"/><circle cx="280" cy="46" r="1.8" fill="black"/>
+<path d="M297 46H364" stroke-width="2.6"/><path d="M365 46l-13 -5v10Z" fill="#111"/>
+<path d="M152 65V120 M408 65V120 M152 109H262 M298 109H408" stroke-width="1.4"/>
+<path d="M153 109l11 -4v8Z M407 109l-11 -4v8Z" fill="#111"/>
+</g><g text-anchor="middle" font-family="Libertinus Serif" font-style="italic" font-size="27"><text x="85" y="24">k</text><text x="475" y="24">k</text><text x="280" y="24">m</text><text x="330" y="34">v</text><text x="280" y="85">O</text><text x="280" y="117">d</text></g></svg>

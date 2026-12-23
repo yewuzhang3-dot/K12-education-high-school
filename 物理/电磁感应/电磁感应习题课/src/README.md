@@ -4,5 +4,6 @@
 
 ```sh
 typst compile main.typ ../教师版.pdf
-typst compile --pages 1-21 main.typ ../学生版.pdf
+typst compile --pages 1-25 main.typ ../学生版.pdf
+typst compile --pages 22-25 main.typ ../独立综合练习.pdf
 ```
